@@ -78,7 +78,7 @@
     const view = $("#view");
     const pub = { home: P.home, about: P.about, features: P.features, services: P.services, contact: P.contact, pricing: P.pricing, login: P.login, signup: P.signup, upgrade: P.upgrade };
     if (pub[route[0]]) { view.innerHTML = pub[route[0]](); bindPublic(route[0]); }
-    else if (route[0] === "dashboard") view.innerHTML = appPage() , renderDashboard();
+    else if (route[0] === "dashboard") view.innerHTML = appPage(), renderDashboard();
     else if (route[0] === "settings") view.innerHTML = appPage(), renderSettings();
     else if (route[0] === "superadmin") view.innerHTML = appPage(), renderSuperAdmin();
     else if (route[0] === "m" && M[route[1]]) {
@@ -207,7 +207,7 @@
             (cfg.readonly ? "" : '<a class="btn btn-ghost btn-sm" href="#/m/' + key + "/" + r.id + '/edit">Edit</a>' + actionBtn(key, r)) +
             "</div></td></tr>").join("") +
           "</tbody></table></div>" +
-      '<div class="pagination"><button class="btn btn-ghost btn-sm" id="prev" ' + (st.page === 1 ? "disabled" : : "") + ">Prev</button>" +
+      '<div class="pagination"><button class="btn btn-ghost btn-sm" id="prev" ' + (st.page === 1 ? "disabled" : "") + ">Prev</button>" +
       '<span style="align-self:center">Page ' + st.page + " of " + pages + "</span>" +
       '<button class="btn btn-ghost btn-sm" id="next" ' + (st.page === pages ? "disabled" : "") + ">Next</button></div>";
 
@@ -223,7 +223,6 @@
     $("#printBtn").onclick = () => window.print();
     page().querySelectorAll("[data-del]").forEach(b => b.addEventListener("click", () => confirmAction(key, b.dataset.del, b.dataset.act)));
   }
-  const kpiUnused = 0;
   function cell(key, f, r) {
     let v = r[f.n];
     if (f.t === "ref") return esc(refLabel(f.ref, D.get(f.ref, v)));
@@ -382,11 +381,12 @@
       };
       reader.readAsText(file);
     });
-    $("#resetBtn").onclick = () => openModal("<h2>Reset demo data?</h2><p>This replaces everything in this browser with the original sample data.</p>" +
-      '<div class="modal-actions"><button class="btn btn-ghost" id="mCancel">Go back</button><button class="btn btn-danger" id="mOk">Reset</button></div>') ||
-      (() => { $("#mCancel").onclick = closeModal; $("#mOk").onclick = () => { D.reset(); closeModal(); toast("Demo data reset", "ok"); renderSettings(); }; })();
-    $("#mCancel").onclick = closeModal;
-    $("#mOk").onclick = () => { D.reset(); closeModal(); toast("Demo data reset", "ok"); renderSettings(); };
+    $("#resetBtn").onclick = () => {
+      openModal("<h2>Reset demo data?</h2><p>This replaces everything in this browser with the original sample data.</p>" +
+        '<div class="modal-actions"><button class="btn btn-ghost" id="mCancel">Go back</button><button class="btn btn-danger" id="mOk">Reset</button></div>');
+      $("#mCancel").onclick = closeModal;
+      $("#mOk").onclick = () => { D.reset(); closeModal(); toast("Demo data reset", "ok"); renderSettings(); };
+    };
   }
 
   /* ---------- super admin (demo) ---------- */
